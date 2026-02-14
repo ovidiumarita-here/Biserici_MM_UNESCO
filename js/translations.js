@@ -201,6 +201,7 @@
     return resultMap;
   }
 
+  // [CHEIE 1] Traducere statică: elementele cu data-lang-ro/en se schimbă instant, fără apel API.
   function applyLanguageByDataAttributes(lang) {
     document.querySelectorAll('[data-lang-ro][data-lang-en]').forEach(el => {
       const text = normalizeUnesco(el.getAttribute(`data-lang-${lang}`));
@@ -244,6 +245,7 @@
     }
   }
 
+  // [CHEIE 2] Traducere dinamică: traduce textul "liber" din pagină și atributele relevante în EN.
   async function translateWholePageToEnglish() {
     const textNodes = collectTextNodes(document.body);
     const attributeTargets = collectAttributeTargets(document.body);
@@ -277,6 +279,7 @@
     }
   }
 
+  // [CHEIE 3] Orchestrator limbă: setează limba, aplică traduceri și emite eveniment global.
   async function applyLanguage(lang) {
     currentLang = lang;
     document.documentElement.setAttribute('lang', lang);
@@ -308,6 +311,7 @@
     }, 120);
   }
 
+  // [CHEIE 4] Conținut nou în pagină: observer-ul retraduce automat când apar elemente dinamice.
   function setupMutationObserver() {
     if (!document.body) return;
     if (mutationObserver) mutationObserver.disconnect();

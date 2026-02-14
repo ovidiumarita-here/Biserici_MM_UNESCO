@@ -124,6 +124,7 @@
               <p data-lang-ro="Fiind pe Lista Patrimoniului Mondial UNESCO, aceste biserici beneficiază de protecție internațională și suport pentru conservare. Sunt coordonate eforturi între autoritățile locale, experți în restaurare și organizații internaționale pentru a asigura preservarea acestui patrimoniu pentru generații viitoare." data-lang-en="Being on the UNESCO World Heritage List, these churches benefit from international protection and conservation support. Efforts are coordinated between local authorities, restoration experts and international organizations to ensure the preservation of this heritage for future generations.">Fiind pe Lista Patrimoniului Mondial UNESCO, aceste biserici beneficiază de protecție internațională și suport pentru conservare. Sunt coordonate eforturi între autoritățile locale, experți în restaurare și organizații internaționale pentru a asigura preservarea acestui patrimoniu pentru generații viitoare.</p>
             </section>
 
+            <!-- [CHEIE 10] Galerie: grilă de imagini + lightbox pentru vizualizare mare. -->
             <section class="gallery" aria-label="Galerie UNESCO">
               <h2 style="margin-top:28px;color:var(--accent);font-size:20px" id="galerie" data-lang-ro="Galerie" data-lang-en="Gallery">Galerie</h2>
               <div class="gallery-grid" style="margin-top:12px">
@@ -182,6 +183,7 @@
 
     <script>
       (function(){
+        // [CHEIE 11] Logica galeriei: click pe imagine deschide lightbox, iar navigarea se face cu butoane/tastatură.
         const grid = document.querySelectorAll('.gallery-item img');
         const lightbox = document.getElementById('lightbox');
         const lbImg = document.getElementById('lightboxImg');
@@ -201,6 +203,7 @@
         lightbox.addEventListener('click', (e)=>{ if(e.target === lightbox) closeLB(); });
         document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeLB(); if(e.key==='ArrowLeft') prev.click(); if(e.key==='ArrowRight') next.click(); });
         
+        // [CHEIE 12] UX navigare: evidențiază automat secțiunea curentă în cuprins la scroll.
         // highlight TOC on scroll
         function onScroll(){
           const pos = window.scrollY + 120;

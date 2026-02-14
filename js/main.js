@@ -98,6 +98,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
     introQuote.style.display = 'none';
   }
 
+  // [CHEIE 5] Sursa centrală de date: din acest array se alimentează lista, căutarea, marker-ele și panoul info.
   // Static-map mode (no Leaflet). Render list, search and map-buttons that highlight SVG markers.
   const churches = [
     { 
@@ -264,6 +265,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
     if(el){ el.classList.add('highlight'); el.scrollIntoView({behavior:'smooth', block:'center'}); }
   }
 
+  // [CHEIE 6] Bara de căutare: filtrează live după RO/EN, afișează sugestii și poate naviga direct la pagină.
   function setupSearch(){
     const input = document.getElementById('searchInput');
     const suggestions = document.getElementById('searchSuggestions');
@@ -345,6 +347,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
     });
   }
 
+  // [CHEIE 7] Pointeri hartă (butoane): creează linkurile de pe hartă și sincronizează selecția cu lista/panoul.
   function createMapControls(){
     const wrap = document.getElementById('mapControls');
     if(!wrap) return;
@@ -403,6 +406,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
     }
   }
 
+  // [CHEIE 8] Pointeri hartă (markere SVG): click pe marker => focus pe obiectiv + deschidere panou info.
   // handle clicks on photo-map markers
   churches.forEach(ch=>{
     const m = document.getElementById(`marker-${ch.id}`);
@@ -431,6 +435,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
   const factStatus = document.getElementById('factStatus');
   const factType = document.getElementById('factType');
 
+  // [CHEIE 9] Panou contextual: afișează rapid datele esențiale pentru obiectivul selectat.
   function showInfoPanel(ch){
     if(!infoPanel) return;
     const churchName = getChurchData(ch, 'name');
