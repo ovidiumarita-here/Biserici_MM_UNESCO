@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Valori Maramureșene — Harta</title>
+    <link rel="icon" type="image/x-icon" href="images/Icon.ico">
+    <link rel="stylesheet" href="style/style.css">
+    <script src="js/translations.js"></script>
+  </head>
+  <body class="no-scroll">
+    <div id="introQuote" class="intro-quote-overlay" aria-hidden="true">
+      <p class="intro-quote-text" data-lang-ro="Tăietura de cuțit pe fruntea latinității. - Ileana Zubașcu" data-lang-en="Tăietura de cuțit pe fruntea latinității. - Ileana Zubașcu">Tăietura de cuțit pe fruntea latinității. - Ileana Zubașcu</p>
+    </div>
+
+    <!-- Video Intro Overlay -->
+    <div id="videoIntro" class="video-intro-overlay">
+      <video id="introVideo" muted playsinline>
+        <source src="style/tranzitie.mp4" type="video/mp4">
+      </video>
+    </div>
+
+    <header class="header_menu" role="banner">
+      <div class="topbar">
+        <div class="brand">
+          <div class="logo">Valori Maramureșene sub patronaj UNESCO</div>
+          <div class="brand-sub">Maramureș –  Locul unde timpul se oprește. Live the tradition</div>
+        </div>
+        <nav class="nav" aria-label="Meniu principal">
+          <a class="nav-link" href="index.html" data-lang-ro="Acasă" data-lang-en="Home">Acasă</a>
+          <a class="nav-link" href="/pages/unesco.html">UNESCO</a>
+          <a class="nav-link" href="/pages/ghid_turist.html" data-lang-ro="Ghidul Turistului" data-lang-en="Tourist Guide">Ghidul Turistului</a>
+          <a class="nav-link" href="/pages/info.html" data-lang-ro="Info Utile" data-lang-en="Useful Info">Info Utile</a>
+          
+          <a class="nav-link" href="/pages/about.html" data-lang-ro="Despre" data-lang-en="About">Despre</a>
+        </nav>
+        <div class="header-actions">
+          <button id="langToggle" class="lang-toggle" title="Switch to English">EN</button>
+          <div class="search-wrap" style="position:relative">
+            <input id="searchInput" type="search" placeholder="Caută un obiectiv..." data-lang-ro="Caută un obiectiv..." data-lang-en="Search for a location..." autocomplete="off" />
+            <div id="searchSuggestions" class="search-suggestions" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="fullmap">
+      <section class="map-wrap fullpage">
+        <!-- left info panel: appears when clicking a marker -->
+        <aside id="infoPanel" class="info-panel" aria-hidden="true">
+          <button id="infoClose" class="info-close" aria-label="Închide" data-aria-ro="Închide" data-aria-en="Close">×</button>
+          <div id="infoThumb" class="info-thumb" aria-hidden="true"></div>
+          <h3 id="infoName" data-lang-ro="Biserica" data-lang-en="Church">Biserica</h3>
+          <div id="infoMeta" class="info-meta">—</div>
+          <div id="infoValues" class="info-values" aria-hidden="true"></div>
+          <ul id="churchList" class="church-list" aria-label="Lista biserici" data-aria-ro="Lista biserici" data-aria-en="Church list" style="display:none;margin-top:8px"></ul>
+          <div id="infoFacts" class="info-facts-inline" aria-hidden="true" style="margin-top:10px;display:none">
+            <div class="fact-row"><strong data-lang-ro="Anul" data-lang-en="Year">Anul</strong><span id="factYear">—</span></div>
+            <div class="fact-row"><strong data-lang-ro="Locație" data-lang-en="Location">Locație</strong><span id="factLocation">—</span></div>
+            <div class="fact-row"><strong data-lang-ro="Statut" data-lang-en="Status">Statut</strong><span id="factStatus">—</span></div>
+            <div class="fact-row"><strong data-lang-ro="Tip" data-lang-en="Type">Tip</strong><span id="factType">—</span></div>
+          </div>
+          <p id="infoDesc" class="info-desc" data-lang-ro="Selectați o biserică pe hartă pentru detalii scurte." data-lang-en="Select a church on the map for details.">Selectați o biserică pe hartă pentru detalii scurte.</p>
+          <p class="info-actions"><a id="infoLink" class="btn-primary" href="#" data-lang-ro="Mai multe detalii" data-lang-en="More details">Mai multe detalii</a></p>
+        </aside>
+
+        <div id="map" class="map fullpage-map" role="region" aria-label="Harta Maramureș">
+          <img class="photo-map-img" src="images/jud-Maramures.jpg" alt="Harta Maramureș" />
+
+          <!-- markers: positioned with percentage values -->
+          <div class="map-marker" id="marker-1" data-id="1" style="left:55%;top:36%" title="Bârsana"></div>
+          <div class="map-marker" id="marker-2" data-id="2" style="left:37%;top:45%" title="Desești"></div>
+          <div class="map-marker" id="marker-3" data-id="3" style="left:66%;top:54%" title="Ieud"></div>
+          <div class="map-marker" id="marker-4" data-id="4" style="left:52%;top:57%" title="Poienile Izei"></div>
+          <div class="map-marker" id="marker-5" data-id="5" style="left:45%;top:79%" title="Rogoz"></div>
+          <div class="map-marker" id="marker-6" data-id="6" style="left:30%;top:57%" title="Plopiș"></div>
+          <div class="map-marker" id="marker-7" data-id="7" style="left:51%;top:47%" title="Budești"></div>
+          <div class="map-marker" id="marker-8" data-id="8" style="left:34%;top:62%" title="Șurdești"></div>
+          <div class="map-marker" id="marker-9" data-id="9" style="left:34%;top:4%" title="Cimitirul Vesel - Săpânța"></div>
+        </div>
+      </section>
+    </main>
+
+    <script src="js/main.js"></script>
+  </body>
+</html>
