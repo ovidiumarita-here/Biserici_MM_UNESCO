@@ -69,8 +69,54 @@
             <li><span data-lang-ro="Turnul înalt și cele patru turnulețe de la bază (care semnalau, ca și la Plopiș, „Dreptul Sabiei”) reflectă influența arhitecturii gotice și baroce europene, dar „tradusă” în lemn de către meșterii locali." data-lang-en="The tall tower and the four small turrets at its base (which signaled, as in Plopiș, the 'Right of the Sword') reflect the influence of European Gothic and Baroque architecture, but 'translated' into wood by local craftsmen.">Turnul înalt și cele patru turnulețe de la bază (care semnalau, ca și la Plopiș, „Dreptul Sabiei”) reflectă influența arhitecturii gotice și baroce europene, dar „tradusă” în lemn de către meșterii locali.</span></li>
           </ul>
         </section>
+
+        <section class="gallery" aria-label="Galerie Șurdești">
+          <h2 style="margin-top:28px;color:var(--accent);font-size:20px" id="galerie" data-lang-ro="Galerie" data-lang-en="Gallery">Galerie</h2>
+          <div class="gallery-grid" style="margin-top:12px">
+            <div class="gallery-item"><img src="../images/Surdesti/surdesti_0.jpg" alt="Șurdești 0"></div>
+            <div class="gallery-item"><img src="../images/Surdesti/surdesti_1.jpg" alt="Șurdești 1"></div>
+            <div class="gallery-item"><img src="../images/Surdesti/surdesti_2.jpg" alt="Șurdești 2"></div>
+            <div class="gallery-item"><img src="../images/Surdesti/surdesti_3.jpg" alt="Șurdești 3"></div>
+            <div class="gallery-item"><img src="../images/Surdesti/surdesti_4.jpg" alt="Șurdești 4"></div>
+            <div class="gallery-item"><img src="../images/Surdesti/surdesti_5.jpg" alt="Șurdești 5"></div>
+            <div class="gallery-item"><img src="../images/Surdesti/surdesti_6.jpg" alt="Șurdești 6"></div>
+            <div class="gallery-item"><img src="../images/Surdesti/surdesti_7.jpg" alt="Șurdești 7"></div>
+            <div class="gallery-item"><img src="../images/Surdesti/surdesti_8.jpg" alt="Șurdești 8"></div>
+            <div class="gallery-item"><img src="../images/Surdesti/surdesti_9.jpg" alt="Șurdești 9"></div>
+          </div>
+          <div id="lightbox" class="lightbox" aria-hidden="true">
+            <button class="lightbox-close" aria-label="Închide" data-lang-ro="×" data-lang-en="×">×</button>
+            <div class="lightbox-nav">
+              <button id="lbPrev" aria-label="Anterior" data-lang-ro="←" data-lang-en="←">←</button>
+              <button id="lbNext" aria-label="Următor" data-lang-ro="→" data-lang-en="→">→</button>
+            </div>
+            <img id="lightboxImg" src="" alt="">
+          </div>
+        </section>
       </article>
     </main>
+    <script>
+      (function(){
+        const grid = document.querySelectorAll('.gallery-item img');
+        const lightbox = document.getElementById('lightbox');
+        const lbImg = document.getElementById('lightboxImg');
+        const close = document.querySelector('.lightbox-close');
+        const prev = document.getElementById('lbPrev');
+        const next = document.getElementById('lbNext');
+        let idx = 0;
+        const imgs = Array.from(grid).map(i=>i.src);
+        function open(i){ idx = i; lbImg.src = imgs[idx]; lightbox.classList.add('open'); lightbox.setAttribute('aria-hidden','false'); }
+        function closeLB(){ lightbox.classList.remove('open'); lightbox.setAttribute('aria-hidden','true'); lbImg.src=''; }
+        grid.forEach((img,i)=> img.addEventListener('click', ()=> open(i)));
+        if(close) close.addEventListener('click', closeLB);
+        if(prev) prev.addEventListener('click', ()=>{ idx = (idx-1+imgs.length)%imgs.length; lbImg.src = imgs[idx]; });
+        if(next) next.addEventListener('click', ()=>{ idx = (idx+1)%imgs.length; lbImg.src = imgs[idx]; });
+        if(lightbox){
+          lightbox.addEventListener('click', (e)=>{ if(e.target === lightbox) closeLB(); });
+        }
+        document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeLB(); if(e.key==='ArrowLeft' && prev) prev.click(); if(e.key==='ArrowRight' && next) next.click(); });
+      })();
+    </script>
     <script src="../js/main.js"></script>
   </body>
 </html>

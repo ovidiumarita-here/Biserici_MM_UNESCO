@@ -124,6 +124,40 @@
               <p data-lang-ro="Fiind pe Lista Patrimoniului Mondial UNESCO, aceste biserici beneficiază de protecție internațională și suport pentru conservare. Sunt coordonate eforturi între autoritățile locale, experți în restaurare și organizații internaționale pentru a asigura preservarea acestui patrimoniu pentru generații viitoare." data-lang-en="Being on the UNESCO World Heritage List, these churches benefit from international protection and conservation support. Efforts are coordinated between local authorities, restoration experts and international organizations to ensure the preservation of this heritage for future generations.">Fiind pe Lista Patrimoniului Mondial UNESCO, aceste biserici beneficiază de protecție internațională și suport pentru conservare. Sunt coordonate eforturi între autoritățile locale, experți în restaurare și organizații internaționale pentru a asigura preservarea acestui patrimoniu pentru generații viitoare.</p>
             </section>
 
+            <section id="video" class="section-anchor">
+              <h2 data-lang-ro="Video" data-lang-en="Video">Video</h2>
+              <div style="position:relative;width:100%;max-width:900px;aspect-ratio:16/9;margin:10px 0 18px;">
+                <iframe
+                  src="https://www.youtube.com/embed/uS3e_W39pao"
+                  title="Cele 8 biserici UNESCO din Maramureș"
+                  style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:8px;"
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allowfullscreen>
+                </iframe>
+              </div>
+            </section>
+
+            <section id="tur-virtual-desesti" class="section-anchor">
+              <h2 data-lang-ro="Tur virtual — Biserica din Desești" data-lang-en="Virtual tour — Desești Church">Tur virtual — Biserica din Desești</h2>
+              <p data-lang-ro="Explorează turul virtual 360° al bisericii de lemn din Desești." data-lang-en="Explore the 360° virtual tour of the wooden church in Desești.">Explorează turul virtual 360° al bisericii de lemn din Desești.</p>
+              <p id="tourNotice" style="display:none;margin:8px 0 12px;color:var(--text)" data-lang-ro="Turul nu poate fi afișat direct în această pagină din motive de securitate ale browserului. Îl poți deschide în tab nou." data-lang-en="The tour cannot be displayed directly in this page due to browser security restrictions. You can open it in a new tab.">Turul nu poate fi afișat direct în această pagină din motive de securitate ale browserului. Îl poți deschide în tab nou.</p>
+              <div style="position:relative;width:100%;max-width:1000px;aspect-ratio:16/9;margin:10px 0 12px;">
+                <iframe
+                  id="desestiTourFrame"
+                  data-src-http="http://360mm.ro/desesti/tur.html"
+                  title="Tur virtual 360 — Biserica din Desești"
+                  style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:8px;"
+                  loading="lazy"
+                  allowfullscreen>
+                </iframe>
+              </div>
+              <p>
+                <a class="btn-primary" href="http://360mm.ro/desesti/tur.html" target="_blank" rel="noopener noreferrer" data-lang-ro="Deschide turul într-o pagină nouă" data-lang-en="Open tour in a new tab">Deschide turul într-o pagină nouă</a>
+              </p>
+            </section>
+
             <!-- [CHEIE 10] Galerie: grilă de imagini + lightbox pentru vizualizare mare. -->
             <section class="gallery" aria-label="Galerie UNESCO">
               <h2 style="margin-top:28px;color:var(--accent);font-size:20px" id="galerie" data-lang-ro="Galerie" data-lang-en="Gallery">Galerie</h2>
@@ -174,6 +208,8 @@
               <a href="#cele-8-biserici" data-lang-ro="Cele 8 biserici UNESCO" data-lang-en="The 8 UNESCO churches">Cele 8 biserici UNESCO</a>
               <a href="#semnificatie-simbolica" data-lang-ro="Semnificație simbolică" data-lang-en="Symbolic significance">Semnificație simbolică</a>
               <a href="#protectie" data-lang-ro="Protecție și conservare" data-lang-en="Protection">Protecție și conservare</a>
+              <a href="#video" data-lang-ro="Video" data-lang-en="Video">Video</a>
+              <a href="#tur-virtual-desesti" data-lang-ro="Tur virtual Desești" data-lang-en="Desești virtual tour">Tur virtual Desești</a>
               <a href="#galerie" data-lang-ro="Galerie" data-lang-en="Gallery">Galerie</a>
             </div>
           </aside>
@@ -190,6 +226,8 @@
         const close = document.querySelector('.lightbox-close');
         const prev = document.getElementById('lbPrev');
         const next = document.getElementById('lbNext');
+        const tourFrame = document.getElementById('desestiTourFrame');
+        const tourNotice = document.getElementById('tourNotice');
         const tocLinks = document.querySelectorAll('.toc a');
         const sections = Array.from(document.querySelectorAll('.section-anchor'));
         let idx = 0;
@@ -202,6 +240,17 @@
         if(next) next.addEventListener('click', ()=>{ idx = (idx+1)%imgs.length; lbImg.src = imgs[idx]; });
         lightbox.addEventListener('click', (e)=>{ if(e.target === lightbox) closeLB(); });
         document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeLB(); if(e.key==='ArrowLeft') prev.click(); if(e.key==='ArrowRight') next.click(); });
+
+        if(tourFrame){
+          const isHttps = window.location.protocol === 'https:';
+          const tourUrl = tourFrame.getAttribute('data-src-http') || '';
+          if(isHttps){
+            tourFrame.style.display = 'none';
+            if(tourNotice) tourNotice.style.display = 'block';
+          } else {
+            tourFrame.src = tourUrl;
+          }
+        }
         
         // [CHEIE 12] UX navigare: evidențiază automat secțiunea curentă în cuprins la scroll.
         // highlight TOC on scroll

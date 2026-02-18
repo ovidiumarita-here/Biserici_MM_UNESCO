@@ -37,7 +37,7 @@
 
     <main class="container">
       <article class="panel">
-        <h1 data-lang-ro="Biserica „Sfânta Cuvioasă Paraschiva" — Poienile Izei" data-lang-en="The Church of Saint Parascheva — Poienile Izei">Biserica „Sfânta Cuvioasă Paraschiva" — Poienile Izei</h1>
+      <h1 data-lang-ro="Biserica „Sfânta Cuvioasă Paraschiv” — Poienile Izei" data-lang-en="The Church of Saint Parascheva — Poienile Izei">Biserica „Sfânta Cuvioasă Paraschiva" — Poienile Izei</h1>
         <section>
           <h2 data-lang-ro="1. Istoric și Datare" data-lang-en="1. History and Dating">1. Istoric și Datare</h2>
           <ul>
@@ -75,8 +75,52 @@
             <li><span data-lang-ro="Satul Poienile Izei este unul dintre cele mai izolate din grup, ceea ce a ajutat la păstrarea tradițiilor; biserica este în continuare inima comunității, nu doar un simplu muzeu." data-lang-en="The village of Poienile Izei is one of the most isolated in the group, which helped preserve traditions; the church remains the heart of the community, not just a simple museum.">Satul Poienile Izei este unul dintre cele mai izolate din grup, ceea ce a ajutat la păstrarea tradițiilor; biserica este în continuare inima comunității, nu doar un simplu muzeu.</span></li>
           </ul>
         </section>
+
+        <section class="gallery" aria-label="Galerie Poienile Izei">
+          <h2 style="margin-top:28px;color:var(--accent);font-size:20px" id="galerie" data-lang-ro="Galerie" data-lang-en="Gallery">Galerie</h2>
+          <div class="gallery-grid" style="margin-top:12px">
+            <div class="gallery-item"><img src="../images/Poienile_Izei/Poienile_izei_1.jpg" alt="Poienile Izei 1"></div>
+            <div class="gallery-item"><img src="../images/Poienile_Izei/Poienile_izei_2.jpg" alt="Poienile Izei 2"></div>
+            <div class="gallery-item"><img src="../images/Poienile_Izei/Poienile_izei_3.jpg" alt="Poienile Izei 3"></div>
+            <div class="gallery-item"><img src="../images/Poienile_Izei/Poienile_izei_4.jpg" alt="Poienile Izei 4"></div>
+            <div class="gallery-item"><img src="../images/Poienile_Izei/Poienile_izei_5.jpg" alt="Poienile Izei 5"></div>
+            <div class="gallery-item"><img src="../images/Poienile_Izei/Poienile_izei_6.jpg" alt="Poienile Izei 6"></div>
+            <div class="gallery-item"><img src="../images/Poienile_Izei/Poienile_izei_7.jpg" alt="Poienile Izei 7"></div>
+            <div class="gallery-item"><img src="../images/Poienile_Izei/Poienile_izei_8.jpg" alt="Poienile Izei 8"></div>
+          </div>
+          <div id="lightbox" class="lightbox" aria-hidden="true">
+            <button class="lightbox-close" aria-label="Închide" data-lang-ro="×" data-lang-en="×">×</button>
+            <div class="lightbox-nav">
+              <button id="lbPrev" aria-label="Anterior" data-lang-ro="←" data-lang-en="←">←</button>
+              <button id="lbNext" aria-label="Următor" data-lang-ro="→" data-lang-en="→">→</button>
+            </div>
+            <img id="lightboxImg" src="" alt="">
+          </div>
+        </section>
       </article>
     </main>
+    <script>
+      (function(){
+        const grid = document.querySelectorAll('.gallery-item img');
+        const lightbox = document.getElementById('lightbox');
+        const lbImg = document.getElementById('lightboxImg');
+        const close = document.querySelector('.lightbox-close');
+        const prev = document.getElementById('lbPrev');
+        const next = document.getElementById('lbNext');
+        let idx = 0;
+        const imgs = Array.from(grid).map(i=>i.src);
+        function open(i){ idx = i; lbImg.src = imgs[idx]; lightbox.classList.add('open'); lightbox.setAttribute('aria-hidden','false'); }
+        function closeLB(){ lightbox.classList.remove('open'); lightbox.setAttribute('aria-hidden','true'); lbImg.src=''; }
+        grid.forEach((img,i)=> img.addEventListener('click', ()=> open(i)));
+        if(close) close.addEventListener('click', closeLB);
+        if(prev) prev.addEventListener('click', ()=>{ idx = (idx-1+imgs.length)%imgs.length; lbImg.src = imgs[idx]; });
+        if(next) next.addEventListener('click', ()=>{ idx = (idx+1)%imgs.length; lbImg.src = imgs[idx]; });
+        if(lightbox){
+          lightbox.addEventListener('click', (e)=>{ if(e.target === lightbox) closeLB(); });
+        }
+        document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeLB(); if(e.key==='ArrowLeft' && prev) prev.click(); if(e.key==='ArrowRight' && next) next.click(); });
+      })();
+    </script>
     <script src="../js/main.js"></script>
   </body>
 </html>

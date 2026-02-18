@@ -36,7 +36,7 @@
 
     <main class="container">
       <article class="panel">
-        <h1 data-lang-ro="Biserica „Sfinții Arhangheli Mihail și Gavril" — Plopiș" data-lang-en="The Church of the Holy Archangels Michael and Gabriel — Plopiș">Biserica „Sfinții Arhangheli Mihail și Gavril" — Plopiș</h1>
+        <h1 data-lang-ro="Biserica „Sfinții Arhangheli Mihail și Gavril” — Plopiș" data-lang-en="The Church of the Holy Archangels Michael and Gabriel — Plopiș">Biserica „Sfinții Arhangheli Mihail și Gavril” — Plopiș</h1>
         <section>
           <h2 data-lang-ro="1. Istoric și Datare" data-lang-en="1. History and Dating">1. Istoric și Datare</h2>
           <ul>
@@ -74,8 +74,50 @@
             <li><strong data-lang-ro="Peisaj Rural Autentic:" data-lang-en="Authentic rural landscape:">Peisaj Rural Autentic:</strong> <span data-lang-ro="UNESCO protejează și cadrul natural al bisericii; aceasta se află într-o livadă veche, înconjurată de un zid scund de piatră, păstrând atmosfera de acum 200 de ani." data-lang-en="UNESCO also protects the church's natural setting; it stands in an old orchard, surrounded by a low stone wall, preserving the atmosphere of 200 years ago.">UNESCO protejează și cadrul natural al bisericii; aceasta se află într-o livadă veche, înconjurată de un zid scund de piatră, păstrând atmosfera de acum 200 de ani.</span></li>
           </ul>
         </section>
+
+        <section class="gallery" aria-label="Galerie Plopiș">
+          <h2 style="margin-top:28px;color:var(--accent);font-size:20px" id="galerie" data-lang-ro="Galerie" data-lang-en="Gallery">Galerie</h2>
+          <div class="gallery-grid" style="margin-top:12px">
+            <div class="gallery-item"><img src="../images/Plopis/plopis_1.jpg" alt="Plopiș 1"></div>
+            <div class="gallery-item"><img src="../images/Plopis/plopis_2.jpg" alt="Plopiș 2"></div>
+            <div class="gallery-item"><img src="../images/Plopis/plopis_3.jpg" alt="Plopiș 3"></div>
+            <div class="gallery-item"><img src="../images/Plopis/plopis_4.jpg" alt="Plopiș 4"></div>
+            <div class="gallery-item"><img src="../images/Plopis/plopis_5.jpg" alt="Plopiș 5"></div>
+            <div class="gallery-item"><img src="../images/Plopis/plopis_6.jpg" alt="Plopiș 6"></div>
+          </div>
+          <div id="lightbox" class="lightbox" aria-hidden="true">
+            <button class="lightbox-close" aria-label="Închide" data-lang-ro="×" data-lang-en="×">×</button>
+            <div class="lightbox-nav">
+              <button id="lbPrev" aria-label="Anterior" data-lang-ro="←" data-lang-en="←">←</button>
+              <button id="lbNext" aria-label="Următor" data-lang-ro="→" data-lang-en="→">→</button>
+            </div>
+            <img id="lightboxImg" src="" alt="">
+          </div>
+        </section>
       </article>
     </main>
+    <script>
+      (function(){
+        const grid = document.querySelectorAll('.gallery-item img');
+        const lightbox = document.getElementById('lightbox');
+        const lbImg = document.getElementById('lightboxImg');
+        const close = document.querySelector('.lightbox-close');
+        const prev = document.getElementById('lbPrev');
+        const next = document.getElementById('lbNext');
+        let idx = 0;
+        const imgs = Array.from(grid).map(i=>i.src);
+        function open(i){ idx = i; lbImg.src = imgs[idx]; lightbox.classList.add('open'); lightbox.setAttribute('aria-hidden','false'); }
+        function closeLB(){ lightbox.classList.remove('open'); lightbox.setAttribute('aria-hidden','true'); lbImg.src=''; }
+        grid.forEach((img,i)=> img.addEventListener('click', ()=> open(i)));
+        if(close) close.addEventListener('click', closeLB);
+        if(prev) prev.addEventListener('click', ()=>{ idx = (idx-1+imgs.length)%imgs.length; lbImg.src = imgs[idx]; });
+        if(next) next.addEventListener('click', ()=>{ idx = (idx+1)%imgs.length; lbImg.src = imgs[idx]; });
+        if(lightbox){
+          lightbox.addEventListener('click', (e)=>{ if(e.target === lightbox) closeLB(); });
+        }
+        document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeLB(); if(e.key==='ArrowLeft' && prev) prev.click(); if(e.key==='ArrowRight' && next) next.click(); });
+      })();
+    </script>
     <script src="../js/main.js"></script>
   </body>
 </html>

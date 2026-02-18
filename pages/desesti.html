@@ -108,6 +108,25 @@
               </ul>
             </section>
 
+            <section id="tur-virtual" class="section-anchor">
+              <h2 data-lang-ro="8. Tur virtual — Biserica din Desești" data-lang-en="8. Virtual Tour — Desești Church">8. Tur virtual — Biserica din Desești</h2>
+              <p data-lang-ro="Explorează turul virtual 360° al bisericii de lemn din Desești." data-lang-en="Explore the 360° virtual tour of the wooden church in Desești.">Explorează turul virtual 360° al bisericii de lemn din Desești.</p>
+              <p id="tourNotice" style="display:none;margin:8px 0 12px;color:var(--text)" data-lang-ro="Turul nu poate fi afișat direct în această pagină din motive de securitate ale browserului. Îl poți deschide în tab nou." data-lang-en="The tour cannot be displayed directly in this page due to browser security restrictions. You can open it in a new tab.">Turul nu poate fi afișat direct în această pagină din motive de securitate ale browserului. Îl poți deschide în tab nou.</p>
+              <div style="position:relative;width:100%;max-width:1000px;aspect-ratio:16/9;margin:10px 0 12px;">
+                <iframe
+                  id="desestiTourFrame"
+                  data-src-http="http://360mm.ro/desesti/tur.html"
+                  title="Tur virtual 360 — Biserica din Desești"
+                  style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:8px;"
+                  loading="lazy"
+                  allowfullscreen>
+                </iframe>
+              </div>
+              <p>
+                <a class="btn-primary" href="http://360mm.ro/desesti/tur.html" target="_blank" rel="noopener noreferrer" data-lang-ro="Deschide turul într-o pagină nouă" data-lang-en="Open tour in a new tab">Deschide turul într-o pagină nouă</a>
+              </p>
+            </section>
+
             <!-- minimalist gallery placed at the end -->
             <section class="gallery" aria-label="Galerie Desești">
               <h2 style="margin-top:28px;color:var(--accent);font-size:20px" data-lang-ro="Galerie" data-lang-en="Gallery">Galerie</h2>
@@ -146,6 +165,7 @@
               <a href="#arta" data-lang-ro="Artă populară" data-lang-en="Folk Art">Artă populară</a>
               <a href="#simbolistica" data-lang-ro="Simbolistica" data-lang-en="Symbolism">Simbolistica</a>
               <a href="#exterior" data-lang-ro="Arhitectură exterioară" data-lang-en="Exterior Architecture">Arhitectură exterioară</a>
+              <a href="#tur-virtual" data-lang-ro="Tur virtual" data-lang-en="Virtual Tour">Tur virtual</a>
             </div>
           </aside>
 
@@ -158,6 +178,8 @@
         const close = document.querySelector('.lightbox-close');
         const prev = document.getElementById('lbPrev');
         const next = document.getElementById('lbNext');
+        const tourFrame = document.getElementById('desestiTourFrame');
+        const tourNotice = document.getElementById('tourNotice');
         const tocLinks = document.querySelectorAll('.toc a');
         const sections = Array.from(document.querySelectorAll('.section-anchor'));
         let idx = 0;
@@ -170,6 +192,17 @@
         if(next) next.addEventListener('click', ()=>{ idx = (idx+1)%imgs.length; lbImg.src = imgs[idx]; });
         lightbox.addEventListener('click', (e)=>{ if(e.target === lightbox) closeLB(); });
         document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeLB(); if(e.key==='ArrowLeft') prev.click(); if(e.key==='ArrowRight') next.click(); });
+
+        if(tourFrame){
+          const isHttps = window.location.protocol === 'https:';
+          const tourUrl = tourFrame.getAttribute('data-src-http') || '';
+          if(isHttps){
+            tourFrame.style.display = 'none';
+            if(tourNotice) tourNotice.style.display = 'block';
+          } else {
+            tourFrame.src = tourUrl;
+          }
+        }
 
         // highlight TOC on scroll
         function onScroll(){
